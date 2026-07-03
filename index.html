@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>별빛 쉼표 — AKM 일터 예배자 상반기 격려 모임</title>
+<meta property="og:title" content="별빛 쉼표 — AKM 일터 예배자 상반기 격려 모임">
+<meta property="og:description" content="7월 11일(토) 오전 10시, Cafe STARLIGHT. 상반기 수고한 당신을 위한 쉼과 격려의 자리에 초대합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#161B33;
+    --night-soft:#232A4D;
+    --night-card:#1D2340;
+    --star:#EBCE8B;
+    --star-bright:#F6E3B4;
+    --cream:#F4EFE4;
+    --mist:#9BA3CC;
+    --line:rgba(235,206,139,.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--night);
+    color:var(--cream);
+    font-family:'IBM Plex Sans KR',sans-serif;
+    font-weight:300;
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--star);color:var(--night)}
+
+  .sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(1200px 800px at 70% -10%, #2B3563 0%, transparent 60%),
+      radial-gradient(900px 700px at 10% 110%, #20264A 0%, transparent 55%),
+      var(--night);
+  }
+  .star{position:absolute;border-radius:50%;background:var(--star-bright);
+    animation:twinkle var(--d,3s) ease-in-out infinite;animation-delay:var(--dl,0s);
+    opacity:.7;}
+  @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.15)}}
+  @media (prefers-reduced-motion:reduce){
+    .star{animation:none;opacity:.5}
+    .reveal{opacity:1 !important;transform:none !important}
+  }
+
+  main{position:relative;z-index:1}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px}
+
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 24px 60px}
+  .eyebrow{letter-spacing:.3em;font-size:.78rem;color:var(--mist);text-transform:uppercase;margin-bottom:28px;font-weight:400}
+  .eyebrow b{color:var(--star);font-weight:600}
+  .comma{
+    font-family:'Gowun Batang',serif;
+    font-size:clamp(88px,18vw,150px);
+    line-height:.6;
+    color:var(--star);
+    text-shadow:0 0 40px rgba(235,206,139,.45);
+    margin-bottom:8px;
+    display:block;
+  }
+  h1{
+    font-family:'Gowun Batang',serif;
+    font-weight:700;
+    font-size:clamp(2.3rem,7vw,3.6rem);
+    letter-spacing:.06em;
+    color:var(--star-bright);
+    margin-bottom:20px;
+  }
+  .hero-sub{color:var(--cream);font-size:1.05rem;max-width:26em;margin-bottom:36px}
+  .hero-verse{
+    font-family:'Gowun Batang',serif;
+    color:var(--mist);
+    font-size:.95rem;
+    letter-spacing:.04em;
+  }
+  .hero-verse strong{color:var(--star);font-weight:400}
+  .meta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .meta span{
+    border:1px solid var(--line);border-radius:999px;
+    padding:10px 22px;font-size:.9rem;color:var(--star-bright);
+    background:rgba(235,206,139,.05);letter-spacing:.03em;font-weight:400;
+  }
+  .count-pill{
+    margin-top:26px;display:inline-flex;align-items:center;gap:10px;
+    background:rgba(235,206,139,.12);border:1px solid var(--line);
+    border-radius:999px;padding:10px 24px;font-size:.92rem;color:var(--star-bright);
+    font-weight:400;
+  }
+  .count-pill .dot-live{width:8px;height:8px;border-radius:50%;background:var(--star);
+    box-shadow:0 0 10px rgba(235,206,139,.8);animation:twinkle 2.4s ease-in-out infinite}
+  .count-pill b{font-weight:600;color:var(--star)}
+  .scroll-hint{margin-top:48px;color:var(--mist);font-size:.8rem;letter-spacing:.25em}
+
+  section{padding:96px 0}
+  .sec-label{
+    font-family:'Gowun Batang',serif;color:var(--star);
+    font-size:.9rem;letter-spacing:.4em;text-align:center;margin-bottom:14px;
+  }
+  h2{
+    font-family:'Gowun Batang',serif;font-weight:700;text-align:center;
+    font-size:clamp(1.6rem,4.5vw,2.1rem);color:var(--star-bright);
+    letter-spacing:.05em;margin-bottom:48px;
+  }
+  .divider{width:52px;height:1px;background:var(--star);opacity:.5;margin:0 auto 48px}
+
+  .letter{
+    font-family:'Gowun Batang',serif;
+    font-size:1.08rem;line-height:2.15;
+    color:var(--cream);text-align:center;max-width:32em;margin:0 auto;
+  }
+  .letter em{font-style:normal;color:var(--star)}
+  .letter p + p{margin-top:1.6em}
+
+  .timeline{position:relative;max-width:560px;margin:0 auto}
+  .timeline::before{
+    content:"";position:absolute;left:74px;top:12px;bottom:12px;width:1px;
+    background:linear-gradient(to bottom,transparent,var(--line) 8%,var(--line) 92%,transparent);
+  }
+  .slot{display:grid;grid-template-columns:60px 30px 1fr;gap:0;padding:22px 0;position:relative}
+  .slot .time{font-size:.85rem;color:var(--mist);letter-spacing:.05em;padding-top:4px;text-align:right;font-weight:400}
+  .slot .dot{position:relative}
+  .slot .dot::after{
+    content:"";position:absolute;left:11px;top:10px;width:8px;height:8px;border-radius:50%;
+    background:var(--star);box-shadow:0 0 12px rgba(235,206,139,.6);
+  }
+  .slot h3{font-family:'Gowun Batang',serif;font-weight:700;font-size:1.1rem;color:var(--star-bright);letter-spacing:.03em;margin-bottom:6px}
+  .slot p{font-size:.93rem;color:var(--mist);max-width:24em}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;max-width:680px;margin:0 auto}
+  .card{
+    background:var(--night-card);border:1px solid rgba(155,163,204,.18);
+    border-radius:14px;padding:28px 24px;text-align:center;
+  }
+  .card .k{font-size:.78rem;letter-spacing:.3em;color:var(--star);margin-bottom:12px;font-family:'Gowun Batang',serif}
+  .card .v{font-size:1.02rem;color:var(--cream);font-weight:400;line-height:1.7}
+  .card .s{font-size:.82rem;color:var(--mist);margin-top:6px}
+
+  .bring{max-width:560px;margin:40px auto 0;text-align:center;color:var(--mist);font-size:.93rem}
+  .bring strong{color:var(--star);font-weight:500}
+
+  .cta{text-align:center;padding-bottom:40px}
+  .cta .verse{
+    font-family:'Gowun Batang',serif;font-size:1.15rem;color:var(--cream);
+    max-width:24em;margin:0 auto 36px;line-height:2.1;
+  }
+  .btn{
+    display:inline-block;background:var(--star);color:var(--night);
+    font-weight:600;font-size:1rem;letter-spacing:.08em;
+    padding:17px 52px;border-radius:999px;text-decoration:none;border:none;cursor:pointer;
+    font-family:'IBM Plex Sans KR',sans-serif;
+    box-shadow:0 0 32px rgba(235,206,139,.35);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(235,206,139,.55)}
+  .btn:focus-visible{outline:3px solid var(--star-bright);outline-offset:4px}
+  .btn[disabled]{opacity:.6;cursor:wait;transform:none}
+  .cta .note{margin-top:20px;font-size:.85rem;color:var(--mist)}
+  .cta-count{margin:0 0 26px;font-size:.95rem;color:var(--star-bright)}
+  .cta-count b{color:var(--star);font-weight:600}
+
+  footer{
+    text-align:center;padding:48px 24px 64px;color:var(--mist);
+    font-size:.82rem;letter-spacing:.06em;border-top:1px solid rgba(155,163,204,.12);
+  }
+  footer .f-title{font-family:'Gowun Batang',serif;color:var(--star);letter-spacing:.3em;margin-bottom:10px}
+  .admin-link{margin-top:16px}
+  .admin-link button{
+    background:none;border:none;color:rgba(155,163,204,.45);font-size:.75rem;
+    letter-spacing:.15em;cursor:pointer;font-family:inherit;padding:6px 10px;
+  }
+  .admin-link button:hover{color:var(--mist)}
+
+  .modal-bg{
+    position:fixed;inset:0;background:rgba(10,13,28,.75);backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;z-index:50;padding:20px;
+  }
+  .modal-bg.open{display:flex}
+  .modal{
+    background:var(--night-card);border:1px solid var(--line);border-radius:18px;
+    width:100%;max-width:440px;max-height:88vh;overflow-y:auto;
+    padding:36px 30px 32px;position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+  }
+  .modal h3{font-family:'Gowun Batang',serif;font-weight:700;color:var(--star-bright);
+    font-size:1.35rem;text-align:center;margin-bottom:6px;letter-spacing:.05em}
+  .modal .m-sub{text-align:center;color:var(--mist);font-size:.88rem;margin-bottom:26px}
+  .modal .close{
+    position:absolute;top:14px;right:16px;background:none;border:none;color:var(--mist);
+    font-size:1.4rem;cursor:pointer;line-height:1;padding:6px;
+  }
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:.82rem;color:var(--star);letter-spacing:.1em;margin-bottom:7px;font-weight:400}
+  .field input,.field textarea{
+    width:100%;background:rgba(22,27,51,.6);border:1px solid rgba(155,163,204,.3);
+    border-radius:10px;padding:12px 14px;color:var(--cream);font-size:.95rem;
+    font-family:'IBM Plex Sans KR',sans-serif;font-weight:300;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--star);box-shadow:0 0 0 3px rgba(235,206,139,.15)}
+  .field textarea{resize:vertical;min-height:70px}
+  .m-msg{text-align:center;font-size:.88rem;margin-top:14px;min-height:1.4em}
+  .m-msg.err{color:#F0A3A3}
+  .m-msg.ok{color:var(--star)}
+  .modal .btn{width:100%;padding:15px 0;margin-top:6px}
+
+  .done-view{text-align:center;padding:20px 0 8px;display:none}
+  .done-view .big{font-size:2.6rem;margin-bottom:14px}
+  .done-view p{font-family:'Gowun Batang',serif;color:var(--cream);line-height:2}
+
+  .admin-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.85rem}
+  .admin-table th{color:var(--star);font-weight:500;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);letter-spacing:.05em}
+  .admin-table td{padding:9px 6px;border-bottom:1px solid rgba(155,163,204,.12);color:var(--cream);vertical-align:top}
+  .admin-table td.mist{color:var(--mist);font-size:.78rem}
+  .admin-empty{text-align:center;color:var(--mist);padding:30px 0}
+  .admin-total{text-align:center;color:var(--star-bright);font-size:.95rem;margin-bottom:16px}
+  .admin-total b{color:var(--star)}
+  .del-btn{background:none;border:1px solid rgba(240,163,163,.4);color:#F0A3A3;border-radius:6px;
+    font-size:.72rem;padding:3px 8px;cursor:pointer;font-family:inherit}
+  .del-btn:hover{background:rgba(240,163,163,.12)}
+  .modal.wide{max-width:560px}
+
+  @media(max-width:520px){
+    .timeline::before{left:64px}
+    .slot{grid-template-columns:52px 26px 1fr}
+    .slot .dot::after{left:9px}
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<main>
+  <header class="hero">
+    <p class="eyebrow"><b>AKM</b> 일터 예배자 상반기 격려 모임</p>
+    <span class="comma" aria-hidden="true">,</span>
+    <h1>별빛 쉼표</h1>
+    <p class="hero-sub">상반기, 참 애쓰셨습니다.<br>
+    일터에서 예배자로 살아온 당신을 위해<br>
+    쉼과 격려의 자리를 준비했습니다.</p>
+    <p class="hero-verse">"수고하고 무거운 짐 진 자들아 다 내게로 오라<br>내가 너희를 쉬게 하리라" <strong>— 마태복음 11:28</strong></p>
+    <div class="meta">
+      <span>7월 11일 (토)</span>
+      <span>오전 10시</span>
+      <span>Cafe STARLIGHT</span>
+    </div>
+    <div class="count-pill"><span class="dot-live"></span> 현재 <b id="countHero">-</b>명 신청 중</div>
+    <p class="scroll-hint">아래로 스크롤 ↓</p>
+  </header>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="sec-label">초 대</p>
+      <h2>당신에게 드리는 쉼표</h2>
+      <div class="divider"></div>
+      <div class="letter">
+        <p>월요일 아침의 무거움과<br>
+        금요일 저녁의 안도 사이에서,<br>
+        우리는 각자의 자리에서 예배자로 살아왔습니다.</p>
+        <p>때로는 지치고, 때로는 흔들렸지만<br>
+        그 모든 순간에 <em>하나님이 함께 계셨음</em>을<br>
+        이제 함께 모여 확인하려 합니다.</p>
+        <p>문장이 쉼표에서 잠시 숨을 고르듯,<br>
+        상반기와 하반기 사이<br>
+        별빛 아래에서 함께 쉬어 가요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="sec-label">프로그램</p>
+      <h2>이렇게 함께합니다</h2>
+      <div class="divider"></div>
+      <div class="timeline">
+        <div class="slot">
+          <div class="time">10:00</div><div class="dot"></div>
+          <div><h3>웰컴 티타임</h3><p>향긋한 커피 한 잔과 반가운 인사로 아침을 엽니다.</p></div>
+        </div>
+        <div class="slot">
+          <div class="time">10:20</div><div class="dot"></div>
+          <div><h3>여는 찬양과 감사 기도</h3><p>상반기를 지켜주신 하나님께 함께 감사로 나아갑니다.</p></div>
+        </div>
+        <div class="slot">
+          <div class="time">10:40</div><div class="dot"></div>
+          <div><h3>나의 상반기 한 장면</h3><p>두세 명씩 둘러앉아 올해 상반기 일터에서 가장 기억에 남는 한 장면과 그 속의 은혜를 나눕니다.</p></div>
+        </div>
+        <div class="slot">
+          <div class="time">11:20</div><div class="dot"></div>
+          <div><h3>격려의 별 편지 &amp; 응원 릴레이</h3><p>서로에게 축복과 응원의 카드를 쓰고, 한 사람 한 사람에게 박수와 응원을 전합니다.</p></div>
+        </div>
+        <div class="slot">
+          <div class="time">12:00</div><div class="dot"></div>
+          <div><h3>원기충전 푸짐한상 보양식</h3><p>지친 몸에 힘을 채우는 푸짐한 보양식 한 상! 함께 먹고 웃으며 교제합니다.</p></div>
+        </div>
+        <div class="slot">
+          <div class="time">13:00</div><div class="dot"></div>
+          <div><h3>서울식물원 산책</h3><p>초록빛 가득한 서울식물원을 함께 걸으며 마음의 여백을 채웁니다.</p></div>
+        </div>
+        <div class="slot">
+          <div class="time">14:00</div><div class="dot"></div>
+          <div><h3>하반기 축복 기도 &amp; 단체 사진</h3><p>식물원 정원에서 서로의 하반기를 축복하며 사진 한 장으로 마무리합니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap reveal">
+      <p class="sec-label">안 내</p>
+      <h2>모임 정보</h2>
+      <div class="divider"></div>
+      <div class="cards">
+        <div class="card">
+          <div class="k">날 짜</div>
+          <div class="v">2026년 7월 11일<br>토요일</div>
+          <div class="s">오전 10시 – 오후 2시 30분</div>
+        </div>
+        <div class="card">
+          <div class="k">장 소</div>
+          <div class="v">Cafe STARLIGHT</div>
+          <div class="s">서울 강서구 마곡중앙로 111<br>롯데캐슬 르웨스트 105동 254호</div>
+        </div>
+        <div class="card">
+          <div class="k">대 상</div>
+          <div class="v">일터 예배자<br>누구나</div>
+          <div class="s">함께 오고 싶은 동료 환영</div>
+        </div>
+      </div>
+      <p class="bring">준비물은 <strong>편안한 마음과 걷기 좋은 신발</strong>이면 충분합니다.<br>
+      격려 카드와 보양식 한 상은 모두 준비되어 있어요.</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal">
+      <p class="verse">"두 사람이 한 사람보다 나음은<br>
+      그들이 수고함으로 좋은 상을 얻을 것임이라"<br>
+      <span style="color:var(--mist);font-size:.85rem">— 전도서 4:9</span></p>
+      <p class="cta-count">지금까지 <b id="countCta">-</b>명이 함께하기로 했어요</p>
+      <button class="btn" id="openReg">참석 신청하기</button>
+      <p class="note">신청 마감 · 7월 9일 (목) | 문의 · 김유철 / 손수형 MC</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-title">별 빛 쉼 표</div>
+    AKM 일터 예배자 상반기 격려 모임 · 2026. 7. 11 · Cafe STARLIGHT<br>
+    문의 · 김유철 / 손수형 MC
+    <div class="admin-link"><button id="adminBtn">관리자</button></div>
+  </footer>
+</main>
+
+<!-- 신청 모달 -->
+<div class="modal-bg" id="regModal">
+  <div class="modal">
+    <button class="close" data-close="regModal" aria-label="닫기">×</button>
+    <div id="regForm">
+      <h3>참석 신청</h3>
+      <p class="m-sub">별빛 쉼표에 함께해 주셔서 감사해요</p>
+      <div class="field">
+        <label>이름 *</label>
+        <input type="text" id="fName" maxlength="20" placeholder="홍길동">
+      </div>
+      <div class="field">
+        <label>연락처 *</label>
+        <input type="tel" id="fPhone" maxlength="20" placeholder="010-0000-0000">
+      </div>
+      <div class="field">
+        <label>소속 · 일터 (선택)</label>
+        <input type="text" id="fWork" maxlength="40" placeholder="예: ○○회사, 자영업, 프리랜서">
+      </div>
+      <div class="field">
+        <label>함께 나누고 싶은 한마디 (선택)</label>
+        <textarea id="fNote" maxlength="120" placeholder="기대되는 마음, 기도 제목 등"></textarea>
+      </div>
+      <button class="btn" id="submitReg">신청 완료하기</button>
+      <p class="m-msg" id="regMsg"></p>
+    </div>
+    <div class="done-view" id="doneView">
+      <div class="big">✦</div>
+      <p>신청이 완료되었습니다!<br>
+      7월 11일 토요일 오전 10시,<br>
+      Cafe STARLIGHT에서 뵙겠습니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 관리자 모달 -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal wide">
+    <button class="close" data-close="adminModal" aria-label="닫기">×</button>
+    <div id="adminLogin">
+      <h3>관리자 확인</h3>
+      <p class="m-sub">관리자 코드를 입력해 주세요</p>
+      <div class="field">
+        <input type="password" id="adminCode" placeholder="코드 입력">
+      </div>
+      <button class="btn" id="adminEnter">확인</button>
+      <p class="m-msg" id="adminMsg"></p>
+    </div>
+    <div id="adminPanel" style="display:none">
+      <h3>신청자 명단</h3>
+      <p class="admin-total">총 <b id="adminCount">0</b>명 신청</p>
+      <div id="adminList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- 별 생성 ----------
+  const sky = document.getElementById('sky');
+  for(let i=0;i<90;i++){
+    const s = document.createElement('span');
+    s.className = 'star';
+    const size = Math.random()*2.2 + .8;
+    s.style.width = s.style.height = size + 'px';
+    s.style.left = Math.random()*100 + '%';
+    s.style.top = Math.random()*100 + '%';
+    s.style.setProperty('--d', (2.5 + Math.random()*4) + 's');
+    s.style.setProperty('--dl', (Math.random()*5) + 's');
+    sky.appendChild(s);
+  }
+
+  // ---------- 스크롤 리빌 ----------
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ---------- 데이터 계층 (배포: 서버 API / 미리보기: 아티팩트 저장소) ----------
+  const API = '/api/registrations';
+  const KEY = 'starlight-2026-regs';
+  let mode = null; // 'api' | 'artifact' | 'none'
+
+  async function detectMode(){
+    if(mode) return mode;
+    try{
+      const r = await fetch(API, {method:'GET'});
+      if(r.ok){ mode='api'; return mode; }
+    }catch(e){}
+    if(typeof window.storage !== 'undefined'){ mode='artifact'; return mode; }
+    mode='none';
+    return mode;
+  }
+
+  async function artifactLoad(){
+    try{
+      const r = await window.storage.get(KEY, true);
+      return r && r.value ? JSON.parse(r.value) : [];
+    }catch(e){ return []; }
+  }
+
+  async function getCount(){
+    const m = await detectMode();
+    if(m==='api'){
+      try{
+        const r = await fetch(API);
+        const d = await r.json();
+        return d.count ?? 0;
+      }catch(e){ return null; }
+    }
+    if(m==='artifact') return (await artifactLoad()).length;
+    return null;
+  }
+
+  async function addReg(reg){
+    const m = await detectMode();
+    if(m==='api'){
+      const r = await fetch(API, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(reg)
+      });
+      if(r.status===409) return {error:'duplicate'};
+      if(!r.ok) return {error:'server'};
+      return {ok:true};
+    }
+    if(m==='artifact'){
+      const list = await artifactLoad();
+      if(list.some(x=>x.name===reg.name && x.phone===reg.phone)) return {error:'duplicate'};
+      list.push({...reg, id:Date.now().toString(36), at:new Date().toISOString()});
+      try{ await window.storage.set(KEY, JSON.stringify(list), true); }
+      catch(e){ return {error:'server'}; }
+      return {ok:true};
+    }
+    return {error:'unavailable'};
+  }
+
+  async function getAdminList(code){
+    const m = await detectMode();
+    if(m==='api'){
+      const r = await fetch(API, {headers:{'x-admin-code':code}});
+      if(r.status===401) return {error:'bad_code'};
+      if(!r.ok) return {error:'server'};
+      const d = await r.json();
+      return {list:d.list||[]};
+    }
+    if(m==='artifact'){
+      if(code!=='0711') return {error:'bad_code'};
+      return {list: await artifactLoad()};
+    }
+    return {error:'unavailable'};
+  }
+
+  async function deleteReg(code, id){
+    const m = await detectMode();
+    if(m==='api'){
+      const r = await fetch(API, {
+        method:'DELETE',
+        headers:{'Content-Type':'application/json','x-admin-code':code},
+        body:JSON.stringify({id})
+      });
+      return r.ok;
+    }
+    if(m==='artifact'){
+      const list = await artifactLoad();
+      const next = list.filter(x=>x.id!==id);
+      try{ await window.storage.set(KEY, JSON.stringify(next), true); return true; }
+      catch(e){ return false; }
+    }
+    return false;
+  }
+
+  async function refreshCount(){
+    const n = await getCount();
+    const t = (n===null) ? '-' : n;
+    document.getElementById('countHero').textContent = t;
+    document.getElementById('countCta').textContent = t;
+  }
+  refreshCount();
+
+  // ---------- 모달 ----------
+  function open(id){ document.getElementById(id).classList.add('open'); }
+  function close(id){ document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('[data-close]').forEach(b=>{
+    b.addEventListener('click', ()=>close(b.dataset.close));
+  });
+  document.querySelectorAll('.modal-bg').forEach(m=>{
+    m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('open'); });
+  });
+
+  document.getElementById('openReg').addEventListener('click', ()=>{
+    document.getElementById('regForm').style.display='';
+    document.getElementById('doneView').style.display='none';
+    document.getElementById('regMsg').textContent='';
+    open('regModal');
+  });
+
+  // ---------- 신청 제출 ----------
+  document.getElementById('submitReg').addEventListener('click', async ()=>{
+    const msg = document.getElementById('regMsg');
+    const name = document.getElementById('fName').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const work = document.getElementById('fWork').value.trim();
+    const note = document.getElementById('fNote').value.trim();
+
+    msg.className='m-msg';
+    if(!name || !phone){
+      msg.classList.add('err');
+      msg.textContent='이름과 연락처는 꼭 입력해 주세요.';
+      return;
+    }
+    const btn = document.getElementById('submitReg');
+    btn.disabled = true; btn.textContent='저장 중…';
+
+    const result = await addReg({name, phone, work, note});
+
+    btn.disabled=false; btn.textContent='신청 완료하기';
+
+    if(result.ok){
+      await refreshCount();
+      document.getElementById('regForm').style.display='none';
+      document.getElementById('doneView').style.display='block';
+      ['fName','fPhone','fWork','fNote'].forEach(id=>document.getElementById(id).value='');
+      return;
+    }
+    msg.classList.add('err');
+    if(result.error==='duplicate') msg.textContent='이미 같은 이름과 연락처로 신청되어 있어요.';
+    else if(result.error==='unavailable') msg.textContent='지금은 미리보기 환경이라 신청 저장이 되지 않아요. 배포된 링크에서 신청해 주세요.';
+    else msg.textContent='저장 중 오류가 발생했어요. 잠시 후 다시 시도해 주세요.';
+  });
+
+  // ---------- 관리자 ----------
+  let currentAdminCode = '';
+  document.getElementById('adminBtn').addEventListener('click', ()=>{
+    document.getElementById('adminLogin').style.display='';
+    document.getElementById('adminPanel').style.display='none';
+    document.getElementById('adminMsg').textContent='';
+    document.getElementById('adminCode').value='';
+    open('adminModal');
+  });
+  document.getElementById('adminEnter').addEventListener('click', enterAdmin);
+  document.getElementById('adminCode').addEventListener('keydown', e=>{ if(e.key==='Enter') enterAdmin(); });
+
+  async function enterAdmin(){
+    const msg = document.getElementById('adminMsg');
+    msg.className='m-msg';
+    const code = document.getElementById('adminCode').value;
+    const res = await getAdminList(code);
+    if(res.error==='bad_code'){ msg.classList.add('err'); msg.textContent='코드가 올바르지 않습니다.'; return; }
+    if(res.error){ msg.classList.add('err'); msg.textContent='명단을 불러올 수 없어요. 배포된 링크에서 확인해 주세요.'; return; }
+    currentAdminCode = code;
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminPanel').style.display='';
+    renderAdmin(res.list);
+  }
+
+  function renderAdmin(list){
+    document.getElementById('adminCount').textContent = list.length;
+    refreshCount();
+    const box = document.getElementById('adminList');
+    if(list.length===0){
+      box.innerHTML = '<p class="admin-empty">아직 신청자가 없습니다.</p>';
+      return;
+    }
+    let html = '<table class="admin-table"><tr><th>이름</th><th>연락처</th><th>소속</th><th>한마디</th><th></th></tr>';
+    list.forEach(r=>{
+      const d = new Date(r.at);
+      const when = (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+      html += '<tr>'
+        + '<td>'+esc(r.name)+'<div class="mist">'+when+'</div></td>'
+        + '<td>'+esc(r.phone)+'</td>'
+        + '<td>'+esc(r.work||'-')+'</td>'
+        + '<td>'+esc(r.note||'-')+'</td>'
+        + '<td><button class="del-btn" data-id="'+esc(r.id||'')+'">삭제</button></td>'
+        + '</tr>';
+    });
+    html += '</table>';
+    box.innerHTML = html;
+    box.querySelectorAll('.del-btn').forEach(b=>{
+      b.addEventListener('click', async ()=>{
+        if(!confirm('이 신청을 삭제할까요?')) return;
+        const ok = await deleteReg(currentAdminCode, b.dataset.id);
+        if(ok){
+          const res = await getAdminList(currentAdminCode);
+          if(res.list) renderAdmin(res.list);
+        }else{
+          alert('삭제하지 못했어요. 다시 시도해 주세요.');
+        }
+      });
+    });
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+</script>
+</body>
+</html>
