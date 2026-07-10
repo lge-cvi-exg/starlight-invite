@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>별빛 밸런스 — 일터 예배자 밸런스 게임</title>
+<meta property="og:title" content="별빛 밸런스 — 일터 예배자 밸런스 게임">
+<meta property="og:description" content="당신의 선택은? 함께 고르고, 함께 웃고, 상반기 감사를 나눠요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#161B33;
+    --night-soft:#232A4D;
+    --night-card:#1D2340;
+    --star:#EBCE8B;
+    --star-bright:#F6E3B4;
+    --cream:#F4EFE4;
+    --mist:#9BA3CC;
+    --line:rgba(235,206,139,.25);
+    --indigo:#7C89C9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--night);
+    color:var(--cream);
+    font-family:'IBM Plex Sans KR',sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    min-height:100svh;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--star);color:var(--night)}
+
+  .sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(1200px 800px at 70% -10%, #2B3563 0%, transparent 60%),
+      radial-gradient(900px 700px at 10% 110%, #20264A 0%, transparent 55%),
+      var(--night);
+  }
+  .star{position:absolute;border-radius:50%;background:var(--star-bright);
+    animation:twinkle var(--d,3s) ease-in-out infinite;animation-delay:var(--dl,0s);
+    opacity:.7;}
+  @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.15)}}
+  @media (prefers-reduced-motion:reduce){
+    .star{animation:none;opacity:.5}
+    .screen{animation:none !important}
+    .bar-fill{transition:none !important}
+  }
+
+  main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 20px 60px}
+
+  .screen{display:none;animation:fadeUp .5s ease both}
+  .screen.on{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ── 공통 ── */
+  .eyebrow{letter-spacing:.3em;font-size:.75rem;color:var(--mist);text-transform:uppercase;
+    text-align:center;font-weight:400;margin-bottom:14px}
+  .title{
+    font-family:'Gowun Batang',serif;font-weight:700;text-align:center;
+    font-size:clamp(1.9rem,7vw,2.5rem);color:var(--star-bright);letter-spacing:.05em;
+  }
+  .btn{
+    display:block;width:100%;border:none;cursor:pointer;
+    font-family:'IBM Plex Sans KR',sans-serif;font-weight:600;font-size:1.02rem;
+    background:var(--star);color:var(--night);
+    border-radius:999px;padding:16px 24px;letter-spacing:.04em;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(235,206,139,.35)}
+  .btn:focus-visible{outline:2px solid var(--star-bright);outline-offset:3px}
+  .btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+  .btn-ghost{
+    background:transparent;color:var(--star);border:1px solid var(--line);
+  }
+  .btn-ghost:hover{box-shadow:0 4px 18px rgba(235,206,139,.18)}
+  .hint{text-align:center;color:var(--mist);font-size:.85rem;margin-top:16px}
+  .err{text-align:center;color:#E8A0A0;font-size:.88rem;margin-top:14px;min-height:1.4em}
+
+  /* ── 입장 화면 ── */
+  #s-join{padding-top:16svh;text-align:center}
+  .comma{
+    font-family:'Gowun Batang',serif;font-size:clamp(70px,15vw,110px);line-height:.6;
+    color:var(--star);text-shadow:0 0 40px rgba(235,206,139,.45);display:block;margin-bottom:6px;
+  }
+  .join-sub{color:var(--mist);font-size:.95rem;margin:18px auto 40px;max-width:24em}
+  .join-sub strong{color:var(--star);font-weight:500}
+  input[type=text]{
+    width:100%;background:var(--night-card);border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px;color:var(--cream);
+    font-family:'IBM Plex Sans KR',sans-serif;font-size:1.05rem;text-align:center;
+    margin-bottom:14px;
+  }
+  input[type=text]::placeholder{color:var(--mist);opacity:.7}
+  input[type=text]:focus{outline:none;border-color:var(--star)}
+
+  /* ── 질문 화면 ── */
+  #s-quiz{padding-top:9svh}
+  .progress{display:flex;justify-content:center;gap:9px;margin-bottom:30px}
+  .p-dot{width:7px;height:7px;border-radius:50%;background:var(--night-soft);
+    border:1px solid var(--line);transition:all .3s}
+  .p-dot.done{background:var(--star);border-color:var(--star);box-shadow:0 0 8px rgba(235,206,139,.6)}
+  .p-dot.now{background:var(--star-bright);border-color:var(--star-bright);transform:scale(1.5);
+    box-shadow:0 0 10px rgba(246,227,180,.8)}
+  .q-num{
+    font-family:'Gowun Batang',serif;text-align:center;color:var(--star);
+    font-size:.9rem;letter-spacing:.35em;margin-bottom:10px;
+  }
+  .q-text{
+    font-family:'Gowun Batang',serif;font-weight:700;text-align:center;
+    font-size:clamp(1.35rem,5.5vw,1.7rem);color:var(--star-bright);
+    letter-spacing:.03em;line-height:1.6;margin-bottom:36px;
+  }
+  .opt{
+    display:block;width:100%;cursor:pointer;text-align:center;
+    background:var(--night-card);border:1px solid var(--line);border-radius:20px;
+    padding:26px 20px;color:var(--cream);
+    font-family:'IBM Plex Sans KR',sans-serif;font-weight:400;font-size:1.08rem;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .opt .emoji{display:block;font-size:2rem;margin-bottom:8px}
+  .opt:hover{transform:translateY(-3px);border-color:var(--star);background:#222951}
+  .opt:focus-visible{outline:2px solid var(--star-bright);outline-offset:3px}
+  .opt:disabled{opacity:.55;cursor:default;transform:none}
+  .vs{
+    text-align:center;font-family:'Gowun Batang',serif;color:var(--star);
+    letter-spacing:.2em;font-size:.95rem;margin:14px 0;opacity:.8;
+  }
+
+  /* ── 결과 화면 ── */
+  #s-result{padding-top:9svh}
+  .r-caption{text-align:center;color:var(--mist);font-size:.85rem;letter-spacing:.15em;margin-bottom:26px}
+  .r-caption b{color:var(--star);font-weight:500}
+  .r-block{background:var(--night-card);border:1px solid var(--line);border-radius:20px;
+    padding:20px 20px 16px;margin-bottom:16px}
+  .r-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+  .r-label{font-size:1rem;font-weight:500;color:var(--star-bright)}
+  .r-pct{font-family:'Gowun Batang',serif;font-size:1.5rem;color:var(--star);font-weight:700}
+  .r-block.side-b .r-pct{color:var(--indigo)}
+  .bar{height:10px;background:var(--night-soft);border-radius:999px;overflow:hidden;margin-bottom:12px}
+  .bar-fill{height:100%;width:0;border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+  .side-a .bar-fill{background:linear-gradient(90deg,var(--star),var(--star-bright));
+    box-shadow:0 0 12px rgba(235,206,139,.5)}
+  .side-b .bar-fill{background:linear-gradient(90deg,#5A67A8,var(--indigo));
+    box-shadow:0 0 12px rgba(124,137,201,.5)}
+  .names{display:flex;flex-wrap:wrap;gap:7px;min-height:10px}
+  .chip{
+    font-size:.8rem;padding:4px 12px;border-radius:999px;font-weight:400;
+    background:rgba(235,206,139,.1);border:1px solid var(--line);color:var(--star-bright);
+  }
+  .side-b .chip{background:rgba(124,137,201,.12);border-color:rgba(124,137,201,.35);color:#C9D1F2}
+  .chip.me{background:var(--star);color:var(--night);font-weight:600;border-color:var(--star)}
+  .side-b .chip.me{background:var(--indigo);color:var(--night);border-color:var(--indigo)}
+  .r-foot{margin-top:24px}
+  .live-note{display:flex;align-items:center;justify-content:center;gap:8px;
+    color:var(--mist);font-size:.78rem;margin-top:14px;letter-spacing:.05em}
+  .dot-live{width:7px;height:7px;border-radius:50%;background:var(--star);
+    box-shadow:0 0 8px rgba(235,206,139,.8);animation:twinkle 2.4s ease-in-out infinite}
+
+  /* ── 감사 입력 & 감사의 벽 ── */
+  #s-thanks,#s-wall{padding-top:10svh}
+  .t-sub{text-align:center;color:var(--mist);font-size:.92rem;margin:14px auto 34px;max-width:24em}
+  textarea{
+    width:100%;background:var(--night-card);border:1px solid var(--line);
+    border-radius:16px;padding:16px 18px;color:var(--cream);resize:none;
+    font-family:'IBM Plex Sans KR',sans-serif;font-size:1rem;line-height:1.7;
+    margin-bottom:6px;height:110px;
+  }
+  textarea::placeholder{color:var(--mist);opacity:.7}
+  textarea:focus{outline:none;border-color:var(--star)}
+  .t-count{text-align:right;color:var(--mist);font-size:.78rem;margin-bottom:14px}
+
+  .wall-sub{text-align:center;color:var(--mist);font-size:.9rem;margin:12px 0 34px}
+  .wall-sub b{color:var(--star);font-weight:600}
+  .thank-card{
+    background:var(--night-card);border:1px solid var(--line);border-radius:18px;
+    padding:20px 22px;margin-bottom:14px;animation:fadeUp .5s ease both;
+  }
+  .thank-card .who{
+    font-family:'Gowun Batang',serif;color:var(--star);font-size:.88rem;
+    letter-spacing:.08em;margin-bottom:6px;
+  }
+  .thank-card .who::before{content:"✦ ";opacity:.8}
+  .thank-card .what{font-size:1rem;color:var(--cream);line-height:1.8}
+  .wall-actions{margin-top:28px;display:grid;gap:12px}
+
+  /* ── 관리자 ── */
+  .admin-zone{margin-top:56px;text-align:center}
+  .admin-link{background:none;border:none;color:var(--mist);opacity:.55;font-size:.78rem;
+    cursor:pointer;font-family:inherit;letter-spacing:.1em;text-decoration:underline;
+    text-underline-offset:3px}
+  .admin-panel{display:none;margin-top:18px}
+  .admin-panel.on{display:block}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<main>
+
+  <!-- 입장 -->
+  <section class="screen on" id="s-join">
+    <span class="comma">,</span>
+    <p class="eyebrow">Starlight Balance</p>
+    <h1 class="title">별빛 밸런스</h1>
+    <p class="join-sub">
+      일터 예배자들의 밸런스 게임 —<br>
+      당신의 선택을 고르면 <strong>모두의 선택</strong>이 실시간으로 보여요.<br>
+      마지막엔 상반기 감사를 함께 모아요 ✦
+    </p>
+    <input type="text" id="name-input" maxlength="12" placeholder="이름을 입력해 주세요" autocomplete="off">
+    <button class="btn" id="join-btn">게임 시작하기</button>
+    <p class="err" id="join-err"></p>
+  </section>
+
+  <!-- 질문 -->
+  <section class="screen" id="s-quiz">
+    <div class="progress" id="progress"></div>
+    <p class="q-num" id="q-num"></p>
+    <h2 class="q-text" id="q-text"></h2>
+    <button class="opt" id="opt-a"></button>
+    <p class="vs">VS</p>
+    <button class="opt" id="opt-b"></button>
+    <p class="err" id="quiz-err"></p>
+  </section>
+
+  <!-- 결과 -->
+  <section class="screen" id="s-result">
+    <div class="progress" id="progress-r"></div>
+    <h2 class="q-text" id="r-title"></h2>
+    <p class="r-caption">지금까지 <b id="r-total">0</b>명의 선택</p>
+    <div class="r-block side-a">
+      <div class="r-head"><span class="r-label" id="ra-label"></span><span class="r-pct" id="ra-pct">0%</span></div>
+      <div class="bar"><div class="bar-fill" id="ra-bar"></div></div>
+      <div class="names" id="ra-names"></div>
+    </div>
+    <div class="r-block side-b">
+      <div class="r-head"><span class="r-label" id="rb-label"></span><span class="r-pct" id="rb-pct">0%</span></div>
+      <div class="bar"><div class="bar-fill" id="rb-bar"></div></div>
+      <div class="names" id="rb-names"></div>
+    </div>
+    <div class="r-foot">
+      <button class="btn" id="next-btn">다음 질문 →</button>
+      <p class="live-note"><span class="dot-live"></span>친구들의 선택이 실시간으로 나타나요</p>
+    </div>
+  </section>
+
+  <!-- 감사 입력 -->
+  <section class="screen" id="s-thanks">
+    <p class="eyebrow">One More Thing</p>
+    <h2 class="title" style="font-size:clamp(1.5rem,6vw,2rem)">상반기, 가장 감사했던 순간</h2>
+    <p class="t-sub">한 줄이면 충분해요. 모두의 감사가 모여<br>하나의 별빛 벽이 됩니다 ✦</p>
+    <textarea id="thanks-input" maxlength="100" placeholder="예) 힘들 때마다 함께 기도해준 동역자가 있어 감사했어요"></textarea>
+    <p class="t-count"><span id="t-len">0</span>/100</p>
+    <button class="btn" id="thanks-btn">감사 남기기</button>
+    <p class="err" id="thanks-err"></p>
+  </section>
+
+  <!-- 감사의 벽 -->
+  <section class="screen" id="s-wall">
+    <p class="eyebrow">Wall of Thanks</p>
+    <h2 class="title" style="font-size:clamp(1.5rem,6vw,2rem)">감사의 벽</h2>
+    <p class="wall-sub">지금까지 <b id="wall-count">0</b>개의 감사가 모였어요</p>
+    <div id="wall-list"></div>
+    <div class="wall-actions">
+      <button class="btn btn-ghost" id="review-btn">내 밸런스 결과 다시 보기</button>
+    </div>
+    <p class="live-note" style="margin-top:18px"><span class="dot-live"></span>새로운 감사가 실시간으로 나타나요</p>
+    <div class="admin-zone">
+      <button class="admin-link" id="admin-link">관리자</button>
+      <div class="admin-panel" id="admin-panel">
+        <input type="text" id="admin-code" placeholder="관리자 코드" maxlength="12">
+        <button class="btn btn-ghost" id="admin-reset">게임 데이터 전체 초기화</button>
+        <p class="err" id="admin-err"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ─────────────────────────────────────────────
+// 질문 데이터
+// ─────────────────────────────────────────────
+const QUESTIONS = [
+  { t: "출근길엔?", a: "찬양 들으며", ae: "🎵", b: "조용히 멍때리며", be: "😶" },
+  { t: "점심시간은?", a: "동료들과 왁자지껄", ae: "🍜", b: "혼밥으로 재충전", be: "🍱" },
+  { t: "더 최악의 회의는?", a: "월요일 아침 첫 회의", ae: "🌧️", b: "금요일 퇴근 직전 회의", be: "⏰" },
+  { t: "오후를 버티게 하는 건?", a: "달달한 간식", ae: "🍫", b: "커피 한 잔", be: "☕" },
+  { t: "휴가를 간다면?", a: "산으로", ae: "⛰️", b: "바다로", be: "🌊" },
+  { t: "힘든 날 위로가 되는 건?", a: "말씀 한 구절", ae: "📖", b: "찬양 한 곡", be: "🎶" },
+  { t: "일터에서 내 신앙은?", a: "자연스럽게 드러내는 편", ae: "💬", b: "조용히 삶으로 보여주는 편", be: "🕯️" },
+  { t: "상반기의 나는?", a: "버텨냈다", ae: "💪", b: "성장했다", be: "🌱" },
+  { t: "기도가 잘 되는 시간은?", a: "출근 전 아침", ae: "🌅", b: "하루 마친 저녁", be: "🌙" },
+  { t: "하반기의 소망은?", a: "새로운 도전", ae: "🔥", b: "안정과 회복", be: "🕊️" },
+];
+const N = QUESTIONS.length;
+const API = "/api/game";
+
+// ─────────────────────────────────────────────
+// 상태
+// ─────────────────────────────────────────────
+let myName = localStorage.getItem("sb-name") || "";
+let idx = parseInt(localStorage.getItem("sb-idx") || "0", 10);
+let thanked = localStorage.getItem("sb-thanked") === "1";
+let reviewing = false;
+let pollTimer = null;
+
+const $ = (id) => document.getElementById(id);
+
+// ─────────────────────────────────────────────
+// 밤하늘 별
+// ─────────────────────────────────────────────
+(function makeStars() {
+  const sky = $("sky");
+  for (let i = 0; i < 46; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    const size = Math.random() * 2.2 + 1;
+    s.style.width = s.style.height = size + "px";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.setProperty("--d", (Math.random() * 3 + 2).toFixed(1) + "s");
+    s.style.setProperty("--dl", (Math.random() * 4).toFixed(1) + "s");
+    sky.appendChild(s);
+  }
+})();
+
+// ─────────────────────────────────────────────
+// 화면 전환
+// ─────────────────────────────────────────────
+function show(id) {
+  stopPoll();
+  document.querySelectorAll(".screen").forEach((s) => s.classList.remove("on"));
+  $(id).classList.add("on");
+  window.scrollTo({ top: 0 });
+}
+function stopPoll() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+}
+
+// ─────────────────────────────────────────────
+// API
+// ─────────────────────────────────────────────
+async function apiGet() {
+  const r = await fetch(API);
+  if (!r.ok) throw new Error("get_failed");
+  return r.json();
+}
+async function apiPost(body) {
+  const r = await fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || "post_failed");
+  return data;
+}
+function friendlyError(e) {
+  if (String(e.message).includes("storage_not_configured"))
+    return "저장소가 아직 연결되지 않았어요. 관리자에게 알려주세요!";
+  return "연결이 잠시 불안정해요. 다시 한 번 눌러주세요.";
+}
+
+// ─────────────────────────────────────────────
+// 입장
+// ─────────────────────────────────────────────
+if (myName) $("name-input").value = myName;
+
+$("join-btn").addEventListener("click", () => {
+  const n = $("name-input").value.trim().slice(0, 12);
+  if (!n) { $("join-err").textContent = "이름을 입력해 주세요."; return; }
+  myName = n;
+  localStorage.setItem("sb-name", n);
+  $("join-err").textContent = "";
+  route();
+});
+$("name-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") $("join-btn").click();
+});
+
+// ─────────────────────────────────────────────
+// 진행 표시
+// ─────────────────────────────────────────────
+function renderProgress(el, current) {
+  el.innerHTML = "";
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement("div");
+    d.className = "p-dot" + (i < current ? " done" : i === current ? " now" : "");
+    el.appendChild(d);
+  }
+}
+
+// ─────────────────────────────────────────────
+// 질문 화면
+// ─────────────────────────────────────────────
+function showQuestion() {
+  const q = QUESTIONS[idx];
+  renderProgress($("progress"), idx);
+  $("q-num").textContent = "Q" + (idx + 1);
+  $("q-text").textContent = q.t;
+  $("opt-a").innerHTML = '<span class="emoji">' + q.ae + "</span>" + q.a;
+  $("opt-b").innerHTML = '<span class="emoji">' + q.be + "</span>" + q.b;
+  $("opt-a").disabled = $("opt-b").disabled = false;
+  $("quiz-err").textContent = "";
+  show("s-quiz");
+}
+
+async function vote(choice) {
+  $("opt-a").disabled = $("opt-b").disabled = true;
+  try {
+    await apiPost({ action: "vote", name: myName, q: idx, choice });
+    showResult();
+  } catch (e) {
+    $("quiz-err").textContent = friendlyError(e);
+    $("opt-a").disabled = $("opt-b").disabled = false;
+  }
+}
+$("opt-a").addEventListener("click", () => vote("A"));
+$("opt-b").addEventListener("click", () => vote("B"));
+
+// ─────────────────────────────────────────────
+// 결과 화면 (실시간 폴링)
+// ─────────────────────────────────────────────
+function showResult() {
+  const q = QUESTIONS[idx];
+  renderProgress($("progress-r"), idx);
+  $("r-title").textContent = q.t;
+  $("ra-label").textContent = q.ae + " " + q.a;
+  $("rb-label").textContent = q.be + " " + q.b;
+  $("ra-names").innerHTML = $("rb-names").innerHTML = "";
+  $("ra-bar").style.width = $("rb-bar").style.width = "0";
+  $("next-btn").textContent = idx === N - 1 ? "마지막! 감사 나누러 가기 ✦" : "다음 질문 →";
+  show("s-result");
+  refreshResult();
+  pollTimer = setInterval(refreshResult, 3000);
+}
+
+async function refreshResult() {
+  try {
+    const state = await apiGet();
+    const votes = (state.votes && state.votes[idx]) || {};
+    const names = Object.keys(votes);
+    const aNames = names.filter((n) => votes[n] === "A");
+    const bNames = names.filter((n) => votes[n] === "B");
+    const total = names.length;
+    const aPct = total ? Math.round((aNames.length / total) * 100) : 0;
+    const bPct = total ? 100 - aPct : 0;
+    $("r-total").textContent = total;
+    $("ra-pct").textContent = aPct + "%";
+    $("rb-pct").textContent = bPct + "%";
+    $("ra-bar").style.width = aPct + "%";
+    $("rb-bar").style.width = bPct + "%";
+    $("ra-names").innerHTML = chips(aNames);
+    $("rb-names").innerHTML = chips(bNames);
+  } catch (e) { /* 다음 폴링에서 재시도 */ }
+}
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function chips(names) {
+  return names
+    .map((n) => '<span class="chip' + (n === myName ? " me" : "") + '">' + esc(n) + "</span>")
+    .join("");
+}
+
+$("next-btn").addEventListener("click", () => {
+  if (reviewing) {
+    // 다시보기 모드: 다음 결과로 이동, 끝나면 벽으로 복귀
+    if (idx < N - 1) { idx++; showResult(); }
+    else { reviewing = false; idx = N - 1; showWall(); }
+    return;
+  }
+  if (idx < N - 1) {
+    idx++;
+    localStorage.setItem("sb-idx", String(idx));
+    showQuestion();
+  } else {
+    localStorage.setItem("sb-idx", String(N));
+    showThanks();
+  }
+});
+
+// ─────────────────────────────────────────────
+// 감사 입력
+// ─────────────────────────────────────────────
+function showThanks() { show("s-thanks"); }
+
+$("thanks-input").addEventListener("input", () => {
+  $("t-len").textContent = $("thanks-input").value.length;
+});
+$("thanks-btn").addEventListener("click", async () => {
+  const t = $("thanks-input").value.trim();
+  if (!t) { $("thanks-err").textContent = "한 줄만 남겨주세요 :)"; return; }
+  $("thanks-btn").disabled = true;
+  try {
+    await apiPost({ action: "thanks", name: myName, text: t });
+    thanked = true;
+    localStorage.setItem("sb-thanked", "1");
+    showWall();
+  } catch (e) {
+    $("thanks-err").textContent = friendlyError(e);
+  }
+  $("thanks-btn").disabled = false;
+});
+
+// ─────────────────────────────────────────────
+// 감사의 벽 (실시간 폴링)
+// ─────────────────────────────────────────────
+function showWall() {
+  show("s-wall");
+  refreshWall();
+  pollTimer = setInterval(refreshWall, 4000);
+}
+async function refreshWall() {
+  try {
+    const state = await apiGet();
+    const list = (state.thanks || []).slice().reverse();
+    $("wall-count").textContent = list.length;
+    $("wall-list").innerHTML = list
+      .map((x) => '<div class="thank-card"><p class="who">' + esc(x.name) + '</p><p class="what">' + esc(x.text) + "</p></div>")
+      .join("");
+  } catch (e) { /* 다음 폴링에서 재시도 */ }
+}
+
+$("review-btn").addEventListener("click", () => {
+  reviewing = true;
+  idx = 0;
+  showResult();
+});
+
+// ─────────────────────────────────────────────
+// 관리자
+// ─────────────────────────────────────────────
+$("admin-link").addEventListener("click", () => {
+  $("admin-panel").classList.toggle("on");
+});
+$("admin-reset").addEventListener("click", async () => {
+  const code = $("admin-code").value.trim();
+  if (!code) { $("admin-err").textContent = "코드를 입력해 주세요."; return; }
+  if (!confirm("모든 투표와 감사 데이터가 삭제됩니다. 초기화할까요?")) return;
+  try {
+    const r = await fetch(API, { method: "DELETE", headers: { "x-admin-code": code } });
+    if (r.status === 401) { $("admin-err").textContent = "코드가 맞지 않아요."; return; }
+    if (!r.ok) throw new Error("fail");
+    localStorage.removeItem("sb-idx");
+    localStorage.removeItem("sb-thanked");
+    $("admin-err").textContent = "";
+    alert("초기화 완료! 처음 화면으로 돌아갑니다.");
+    idx = 0; thanked = false; reviewing = false;
+    show("s-join");
+  } catch (e) {
+    $("admin-err").textContent = "초기화에 실패했어요. 다시 시도해 주세요.";
+  }
+});
+
+// ─────────────────────────────────────────────
+// 라우팅 (새로고침해도 이어서)
+// ─────────────────────────────────────────────
+function route() {
+  if (!myName) { show("s-join"); return; }
+  if (thanked) { showWall(); return; }
+  if (idx >= N) { showThanks(); return; }
+  showQuestion();
+}
+route();
+</script>
+</body>
+</html>
